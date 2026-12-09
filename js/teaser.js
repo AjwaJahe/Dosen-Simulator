@@ -3,7 +3,8 @@
   const scene = $("teaserScene");
   let game = null;
   let roadFrame = 0;
-  let resizeObserver = null;
+  let clockTimer = 0;
+  let lastClockMs = 0;
 
   function button(label, fn, cls = "primary") {
     const b = document.createElement("button");
@@ -14,9 +15,11 @@
   }
 
   function openTeaser() {
+    stopClock();
     game = {
       time: 300,
       phase: "intro",
+      started: false,
       route: "",
       roadLives: 3,
       mazeLives: 3,
@@ -38,6 +41,7 @@
   }
 
   function closeTeaser() {
+    stopClock();
     stopRoad();
     $("teaser").classList.add("hidden");
     show("start");
@@ -55,7 +59,31 @@
     const lives = game.phase === "maze" ? game.mazeLives : game.roadLives;
     const label = game.phase === "maze" ? "Labirin" : "Perjalanan";
     $("teaserLives").textContent = `${label}: ${"❤️".repeat(lives)}${"🖤".repeat(3 - lives)}`;
-    $("teaserHud").classList.toggle("hidden", game.phase === "intro");
+    $("teaserHud").classList.toggle("hidden", !game.started);
+  }
+
+  function startClock() {
+    stopClock();
+    lastClockMs = Date.now();
+    clockTimer = window.setInterval(tickClock, 1000);
+  }
+
+  function tickClock() {
+    if (!game || !game.started || game.phase === "ending") {
+      stopClock();
+      return;
+    }
+    const now = Date.now();
+    const elapsed = Math.floor((now - lastClockMs) / 1000);
+    if (elapsed < 1) return;
+    game.time -= elapsed;
+    lastClockMs += elapsed * 1000;
+    renderHud();
+  }
+
+  function stopClock() {
+    if (clockTimer) window.clearInterval(clockTimer);
+    clockTimer = 0;
   }
 
   function setScene(title, description) {
@@ -105,7 +133,8 @@
       </div>`;
     $("teaserWake").onclick = () => {
       $("teaserWake").disabled = true;
-      $("teaserHud").classList.remove("hidden");
+      game.started = true;
+      startClock();
       renderHud();
       const bed = scene.querySelector(".bed");
       bed.classList.add("jump");
@@ -361,6 +390,7 @@
   };
 
   function ending(id) {
+    stopClock();
     stopRoad();
     game.phase = "ending";
     renderHud();
