@@ -21,6 +21,7 @@
     <p class="blurb">Pilihanmu menentukan siapa temanmu, siapa gebetanmu, dan apakah kamu selamat dari tugas kelompok.</p>
     <button class="primary" id="startBtn">▶ Mulai Cerita Baru</button>
     <button class="secondary hidden" id="resume">⏩ Lanjutkan</button>
+    <button class="secondary" id="teaserBtn">🎮 Mainkan Teaser</button>
     <a class="link" href="kelas.html">Main versi lama: Dosen Simulator</a>
     <button class="ghost wide" id="devBtn">🛠️ Developer</button>
     <p class="fine">Hasil “mirip MBTI”, 6C, dan minat bakat di game ini hanya hiburan, bukan tes psikologi resmi.</p>
@@ -67,6 +68,18 @@
     <button class="primary" id="recapNext"></button>
     <button class="ghost wide hidden" id="recapMenu"></button>
   </section>
+
+  <section id="teaser" class="hidden">
+    <div class="teaser-top">
+      <button class="ghost" id="teaserHome">← Beranda</button>
+      <b>TEASER · DOSEN KILLER</b>
+    </div>
+    <div id="teaserHud" class="hidden">
+      <div class="teaser-clock"><span>⏰ Waktu sampai kelas</span><strong id="teaserTime">05:00</strong></div>
+      <div class="teaser-lives" id="teaserLives"></div>
+    </div>
+    <div id="teaserScene"></div>
+  </section>
 </div>
 
 <button id="phoneBtn" class="hidden" aria-label="Buka HP">📱<span id="badge" class="hidden"></span></button>
@@ -91,5 +104,6 @@
 <script src="js/art.js"></script>
 <script src="js/story.js"></script>
 <script src="js/engine.js"></script>
+<script src="js/teaser.js"></script>
 </body>
 </html>
